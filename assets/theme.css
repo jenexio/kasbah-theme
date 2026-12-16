@@ -97,7 +97,7 @@ h1, h2, h3, .h-display { font-weight: var(--fw-head); letter-spacing: 0; }
 .km__card:hover { border-color: var(--brass); box-shadow: inset 0 0 0 5px var(--c-bg), inset 0 0 0 6px var(--brass); }
 .km__pic { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--c-surface); }
 .km__tile--big .km__pic { flex: 1; aspect-ratio: auto; min-height: 18rem; }
-.km__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.km__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform 1.2s var(--ease); }
 .km__card:hover .km__pic img { transform: scale(1.04); }
 .km__badge { position: absolute; top: .6rem; inset-inline-start: .6rem; background: var(--c-sale); color: #fff; font-size: .75rem; font-weight: 600; padding: .25rem .5rem; }
 .km__badge--off { background: var(--c-text); }
@@ -131,3 +131,11 @@ h1, h2, h3, .h-display { font-weight: var(--fw-head); letter-spacing: 0; }
   .kg__leaf { display: none; }
   .kg__title, .kg__body, .kg__actions { opacity: 1 !important; transform: none !important; filter: none !important; letter-spacing: 0 !important; }
 }
+
+/* Product page: every picture large in carved double frames, words on the side. */
+.product__main, .product[data-layout="grid"] .product__thumb { border: 1px solid var(--c-accent); outline: 1px solid var(--c-accent); outline-offset: -8px; }
+.product[data-layout="grid"] .product__thumb[aria-current="true"] { outline: 3px double var(--c-accent); outline-offset: -8px; }
+.product__title { text-align: center; }
+.product .breadcrumb { justify-content: center; }
+.product__price { justify-content: center; border-bottom-style: double; border-bottom-width: 3px; border-color: var(--c-accent); }
+.product__promises { background: var(--c-dark); color: var(--c-on-dark); border-radius: 0; }
