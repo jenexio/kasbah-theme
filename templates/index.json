@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "hero": {
+      "type": "kasbah-gate",
+      "settings": {
+        "speed": 6,
+        "autoplay": true,
+        "scallop": true
+      }
+    },
+    "new": {
+      "type": "kasbah-mosaic",
+      "settings": {
+        "pick": "new",
+        "limit": 9,
+        "big_first": true,
+        "scheme": "base"
+      }
+    },
+    "promises": {
+      "type": "highlights",
+      "settings": {
+        "scheme": "dark"
+      }
+    },
+    "reviews": {
+      "type": "testimonials",
+      "settings": {}
+    },
+    "more": {
+      "type": "kasbah-mosaic",
+      "settings": {
+        "pick": "more",
+        "limit": 4,
+        "big_first": false,
+        "scheme": "surface"
+      }
+    },
+    "news": {
+      "type": "newsletter",
+      "settings": {
+        "scheme": "base"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "new",
+    "promises",
+    "reviews",
+    "more",
+    "news"
+  ]
+}

@@ -1,0 +1,79 @@
+{%- comment -%}
+  Products laid like a mosaic floor: the first one takes a large tile, the others fill the grid
+  around it. Each tile has a fine double frame, like a carved panel. Pictures are square and
+  whole-width; the name and price sit under the picture.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign source = s.collection | default: collections['all']
+  assign products = source.products
+  if s.pick == 'sale'
+    assign products = products | where: 'compare_at_price'
+    assign key = 'featured.sale_title'
+  elsif s.pick == 'more'
+    assign products = products | reverse
+    assign key = 'featured.more_title'
+  else
+    assign key = 'featured.title'
+  endif
+  assign products = products | slice: 0, s.limit
+  assign title = s.title | default: key
+  if s.title == blank
+    assign title = key | t
+  endif
+-%}
+{%- if products.size > 0 or request.design_mode -%}
+<section class="km" data-scheme="{{ s.scheme }}">
+  <div class="page-width">
+    <header class="km__head">
+      <span class="km__star" aria-hidden="true"></span>
+      <h2 class="km__title">{{ title }}</h2>
+      <a class="km__all" href="{{ source.url }}">{{ 'featured.view_all' | t }}</a>
+    </header>
+    {%- if products.size > 0 -%}
+    <ul class="km__grid" role="list">
+      {%- for product in products -%}
+        <li class="km__tile{% if forloop.first and s.big_first %} km__tile--big{% endif %}">
+          <a class="km__card" href="{{ product.url }}">
+            <span class="km__pic">
+              {%- if product.featured_image -%}<img src="{{ product.featured_image | image_url }}" alt="" loading="lazy">{%- endif -%}
+              {%- if product.compare_at_price > product.price -%}<span class="km__badge">-{{ product.discount_percent | default: 0 | round }}%</span>{%- endif -%}
+              {%- unless product.available -%}<span class="km__badge km__badge--off">{{ 'product.sold_out' | t }}</span>{%- endunless -%}
+            </span>
+            <span class="km__name">{{ product.title }}</span>
+            {% render 'price', product: product %}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- else -%}
+      <p class="muted">{{ 'featured.empty' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.kasbah_mosaic.name",
+  "class": "section-km",
+  "jx_category": "products",
+  "settings": [
+    { "type": "text", "id": "title", "label": "t:general.title" },
+    { "type": "collection", "id": "collection", "label": "t:sections.featured.collection" },
+    {
+      "type": "select", "id": "pick", "label": "t:sections.featured.pick", "default": "new",
+      "options": [
+        { "value": "new", "label": "t:sections.featured.pick_new" },
+        { "value": "sale", "label": "t:sections.featured.pick_sale" },
+        { "value": "more", "label": "t:sections.featured.pick_more" }
+      ]
+    },
+    { "type": "range", "id": "limit", "label": "t:sections.featured.limit", "min": 3, "max": 13, "step": 1, "default": 9 },
+    { "type": "checkbox", "id": "big_first", "label": "t:sections.kasbah_mosaic.big_first", "default": true },
+    { "type": "select", "id": "scheme", "label": "t:general.scheme", "default": "base",
+      "options": [{ "value": "base", "label": "t:general.scheme_base" }, { "value": "surface", "label": "t:general.scheme_surface" }, { "value": "dark", "label": "t:general.scheme_dark" }] }
+  ],
+  "presets": [{ "name": "t:sections.kasbah_mosaic.name" }]
+}
+{% endschema %}
