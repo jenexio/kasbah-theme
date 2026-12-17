@@ -37,7 +37,7 @@
           <a class="km__card" href="{{ product.url }}">
             <span class="km__pic">
               {%- if product.featured_image -%}<img src="{{ product.featured_image | image_url }}" alt="" loading="lazy">{%- endif -%}
-              {%- if product.compare_at_price > product.price -%}<span class="km__badge">-{{ product.discount_percent | default: 0 | round }}%</span>{%- endif -%}
+              {%- if product.compare_at_price > product.price -%}<span class="km__badge" dir="ltr">-{{ product.discount_percent | default: 0 | round }}%</span>{%- endif -%}
               {%- unless product.available -%}<span class="km__badge km__badge--off">{{ 'product.sold_out' | t }}</span>{%- endunless -%}
             </span>
             <span class="km__name">{{ product.title }}</span>

@@ -4,8 +4,7 @@
       "type": "kasbah-gate",
       "settings": {
         "speed": 6,
-        "autoplay": true,
-        "scallop": true
+        "autoplay": true
       }
     },
     "new": {

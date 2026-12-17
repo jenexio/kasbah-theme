@@ -1,10 +1,10 @@
 <h1 align="center">Kasbah</h1>
 
-<p align="center"><em>Plaster, zellige green and brass: a slider with carved doors that open, a product mosaic and scalloped edges. For crafts, decor, caftans and beauty.</em></p>
+<p align="center"><em>Plaster, zellige green and brass: a slider with carved doors that open, a product mosaic and brass double rules. For crafts, decor, caftans and beauty.</em></p>
 
 <p align="center">
-  <a href="https://github.com/jenexio/kasbah-theme/releases/latest/download/kasbah-theme-1.1.0.zip"><img alt="Download" src="https://img.shields.io/badge/download-kasbah--theme--1.1.0.zip-1f5a4a?style=flat-square"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.1.0-1d2a26?style=flat-square">
+  <a href="https://github.com/jenexio/kasbah-theme/releases/latest/download/kasbah-theme-1.2.0.zip"><img alt="Download" src="https://img.shields.io/badge/download-kasbah--theme--1.2.0.zip-1f5a4a?style=flat-square"></a>
+  <img alt="Version" src="https://img.shields.io/badge/version-1.2.0-1d2a26?style=flat-square">
   <img alt="Languages" src="https://img.shields.io/badge/languages-FR%20%C2%B7%20EN%20%C2%B7%20AR-1d2a26?style=flat-square">
   <img alt="Licence" src="https://img.shields.io/badge/licence-MIT-1d2a26?style=flat-square">
 </p>
@@ -53,7 +53,7 @@ The slider takes the store's slides (Marketing → Slides). When there are fewer
 
 ## Install
 
-1. Download [`kasbah-theme-1.1.0.zip`](https://github.com/jenexio/kasbah-theme/releases/latest/download/kasbah-theme-1.1.0.zip).
+1. Download [`kasbah-theme-1.2.0.zip`](https://github.com/jenexio/kasbah-theme/releases/latest/download/kasbah-theme-1.2.0.zip).
 2. In Jenexio: **Online store → Themes → Add a theme → Import a zip**.
 3. Open **Personnaliser** to set the colours, fonts and sections, then **Publish**.
 
@@ -74,6 +74,14 @@ templates/   which sections each page shows
 Edit them in Jenexio's code editor, or here, then zip these folders and import the zip again.
 
 ## Changes
+
+**1.2.0**
+
+- The scalloped edges are gone: a thin brass double rule now closes the bands.
+- Product pictures sit inside the carved frame; on phones the door leaves stay in the frame.
+- Pictures in this README come from a demo store with products of the theme's own trade.
+- Arabic: sale badges read « -20% », words are never pulled apart by letter spacing, and English titles keep their word order.
+- The « In stock » green stays readable on dark and light colours.
 
 **1.1.0**
 

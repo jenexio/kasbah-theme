@@ -1,5 +1,5 @@
 /* Kasbah — plaster, deep zellige green and brass. Carved doors that open on each slide,
-   a scalloped edge between some bands, eight-point stars as the only ornament.
+   a thin brass double rule between some bands, eight-point stars as the only ornament.
    Every motion stops for visitors who ask for less motion (prefers-reduced-motion). */
 
 :root {
@@ -70,10 +70,12 @@ h1, h2, h3, .h-display { font-weight: var(--fw-head); letter-spacing: 0; }
 .kg__track:has(.kg__slide:nth-of-type(8)[data-active]) .kg__dots i:nth-child(8) { background: var(--c-accent); border-color: var(--c-accent); }
 .kg__empty { padding-block: 5rem; display: grid; gap: 1.5rem; justify-items: start; }
 
-/* scalloped edge under the band */
-.kg__edge { position: absolute; inset-inline: 0; bottom: -1px; height: 16px; background: radial-gradient(circle at 18px 100%, var(--c-bg) 16px, transparent 17px) 0 0 / 36px 18px repeat-x; }
+/* thin brass double rule under the band, like the frame of a carved door */
+.kg__edge { position: absolute; inset-inline: 0; bottom: 0; height: 5px; border-block: 1px solid var(--brass); pointer-events: none; }
 
 @media (max-width: 760px) {
+  /* on a phone the leaves open inside the frame: nothing reaches the screen edges */
+  .kg__door { overflow: clip; }
   .kg__slide { grid-template-columns: 1fr; gap: 1.75rem; padding-bottom: 4.5rem; }
   .kg__text { order: 0; }
   .kg__pic { min-height: 0; }
@@ -121,9 +123,9 @@ h1, h2, h3, .h-display { font-weight: var(--fw-head); letter-spacing: 0; }
 /* ---------- cards on other pages: the same double frame ---------- */
 .card__media { border-radius: 0; box-shadow: 0 0 0 1px var(--c-border); }
 
-/* ---------- footer under a scalloped edge ---------- */
-.site-footer { position: relative; background: var(--c-dark); color: var(--c-on-dark); margin-top: 16px; }
-.site-footer::before { content: ""; position: absolute; inset-inline: 0; top: -16px; height: 16px; background: radial-gradient(circle at 18px 100%, var(--c-dark) 16px, transparent 17px) 0 0 / 36px 18px repeat-x; }
+/* ---------- footer under a brass double rule ---------- */
+.site-footer { position: relative; background: var(--c-dark); color: var(--c-on-dark); }
+.site-footer::before { content: ""; position: absolute; inset-inline: 0; top: 6px; height: 5px; border-block: 1px solid var(--brass); opacity: .7; pointer-events: none; }
 .newsletter { position: relative; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -133,7 +135,9 @@ h1, h2, h3, .h-display { font-weight: var(--fw-head); letter-spacing: 0; }
 }
 
 /* Product page: every picture large in carved double frames, words on the side. */
-.product__main, .product[data-layout="grid"] .product__thumb { border: 1px solid var(--c-accent); outline: 1px solid var(--c-accent); outline-offset: -8px; }
+.product__main, .product[data-layout="grid"] .product__thumb { border: 1px solid var(--c-accent); outline: 1px solid var(--c-accent); outline-offset: -8px; padding: 12px; }
+/* the picture sits inside the inner frame, never under its line */
+.product__main img, .product[data-layout="grid"] .product__thumb img { box-sizing: border-box; }
 .product[data-layout="grid"] .product__thumb[aria-current="true"] { outline: 3px double var(--c-accent); outline-offset: -8px; }
 .product__title { text-align: center; }
 .product .breadcrumb { justify-content: center; }
