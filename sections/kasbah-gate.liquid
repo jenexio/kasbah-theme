@@ -49,6 +49,7 @@
         <div class="kg__door">
           <div class="kg__pic">
             {%- if image != blank -%}
+              <img class="kg__bg" src="{{ image | image_url }}" alt="" aria-hidden="true" loading="lazy">
               <img src="{{ image | image_url }}" alt="{{ title | escape }}"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
             {%- endif -%}
           </div>
